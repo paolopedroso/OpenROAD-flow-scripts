@@ -838,6 +838,16 @@ GPL_KEEP_OVERFLOW:
     Only used when GPL_TIMING_DRIVEN is enabled.
   stages:
     - place
+PLACE_RETIME:
+  description: >
+    Retime the design after global placement: the OpenROAD `retime` command
+    moves registers forward across gates on paths that fail timing and places
+    the cells it creates.
+    The final netlist is no longer combinationally equivalent to the
+    synthesis netlist, so set LEC_CHECK to 0 with it.
+  stages:
+    - place
+  default: 0
 MIN_PLACE_STEP_COEF:
   description: >
     Sets the minimum phi coefficient (pcof_min / µ_k Lower Bound) for global
